@@ -1,0 +1,18 @@
+# Konfigurasi Apache untuk Hosting Gratis (InfinityFree / Alwaysdata / XAMPP)
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Lindungi file database SQLite & file SQL dari akses langsung browser
+<FilesMatch "\.(sqlite|sqlite3|sql|db|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
